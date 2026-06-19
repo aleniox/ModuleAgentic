@@ -5,3 +5,8 @@ __pycache__
 .venv
 .gradio
 .cache
+spark_*
+unsloth_*
+Spark-*
+*.jsonl
+outputs
