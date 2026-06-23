@@ -10,3 +10,9 @@ unsloth_*
 Spark-*
 *.jsonl
 outputs
+wandb
+weights
+BigVGAN
+bigvgan_v2_24khz_100band_256x
+*.whl
+*.wav
