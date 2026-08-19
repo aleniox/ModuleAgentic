@@ -37,6 +37,36 @@ _HOUR_MAP = {
 _HOUR_NAMES = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ",
                "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"]
 
+CHANGSHENG_DICT = {
+    '长生': 'Tràng Sinh', '長生': 'Tràng Sinh',
+    '沐浴': 'Mộc Dục',
+    '冠带': 'Quan Đới', '冠帶': 'Quan Đới',
+    '临官': 'Lâm Quan', '臨官': 'Lâm Quan',
+    '帝旺': 'Đế Vượng',
+    '衰': 'Suy',
+    '病': 'Bệnh',
+    '死': 'Tử',
+    '墓': 'Mộ',
+    '绝': 'Tuyệt', '絕': 'Tuyệt',
+    '胎': 'Thai',
+    '养': 'Dưỡng', '養': 'Dưỡng',
+}
+
+SUIQIAN_DICT = {
+    '岁建': 'Thái Tuế', '歲建': 'Thái Tuế',
+    '晦气': 'Thiếu Dương', '晦氣': 'Thiếu Dương',
+    '丧门': 'Tang Môn', '喪門': 'Tang Môn',
+    '贯索': 'Thiếu Âm', '貫索': 'Thiếu Âm',
+    '官符': 'Quan Phù',
+    '小耗': 'Tử Phù',
+    '大耗': 'Tuế Phá',
+    '龙德': 'Long Đức', '龍德': 'Long Đức',
+    '白虎': 'Bạch Hổ',
+    '天德': 'Phúc Đức',
+    '吊客': 'Điếu Khách',
+    '病符': 'Trực Phù',
+}
+
 
 def _hour_to_time_index(h: int) -> int:
     """24h (0-23) → time_index (0-11) cho iztro-py.
@@ -117,6 +147,11 @@ class AstrologyEngine:
             major = [_fmt_star(s) for s in p.major_stars if s.type == 'major']
             non_major = [_fmt_star(s) for s in p.major_stars if s.type != 'major']
             minor = [_fmt_star(s) for s in (list(p.minor_stars) + list(p.adjective_stars))]
+            cs_raw = getattr(p, 'changsheng12', '')
+            cs_vi = CHANGSHENG_DICT.get(cs_raw, cs_raw)
+            sq_raw = getattr(p, 'suiqian12', '')
+            sq_vi = SUIQIAN_DICT.get(sq_raw, sq_raw)
+
             cd.palaces.append({
                 "index": p.index,
                 "name": pname,
@@ -125,6 +160,8 @@ class AstrologyEngine:
                 "major_stars": major,
                 "other_major_stars": non_major,
                 "minor_stars": minor,
+                "changsheng_star": cs_vi,
+                "thai_tue_star": sq_vi,
             })
 
         # Mệnh + Thân
@@ -157,6 +194,10 @@ class AstrologyEngine:
         for p in cd.palaces:
             if p['name'].lower() == palace_name.lower().strip():
                 lines = [f"=== {p['name']} ({p['heavenly_stem']} {p['earthly_branch']}) ==="]
+                if p.get('changsheng_star'):
+                    lines.append(f"  Vòng Tràng Sinh: {p['changsheng_star']}")
+                if p.get('thai_tue_star'):
+                    lines.append(f"  Vòng Thái Tuế: {p['thai_tue_star']}")
                 if p['major_stars']:
                     lines.append("  Chính tinh: " + ", ".join(
                         f"{s['name']}({s['brightness']})" for s in p['major_stars']
@@ -195,10 +236,39 @@ class AstrologyEngine:
 
     def analyze_palace_detail(self, chart_id: str, palace_name: str = "Mệnh") -> str:
         """Phân tích chi tiết một cung (Mệnh/Phu Thê/Tài Bạch/...) trên lá số."""
-        cd = self._charts[chart_id]
         cd_dict = json.loads(self.get_chart_json(chart_id))
         from .astrology_tool import analyze_palace_detail as _tool
         return _tool(cd_dict, palace_name)
+
+    def analyze_tam_phuong_tu_chinh(self, chart_id: str, palace_name: str = "Mệnh") -> str:
+        """Phân tích Tam Phương Tứ Chính (Tọa thủ, Đối cung chính chiếu, Tam hợp)."""
+        cd_dict = json.loads(self.get_chart_json(chart_id))
+        from .astrology_tool import analyze_tam_phuong_tu_chinh as _tool
+        return _tool(cd_dict, palace_name)
+
+    def analyze_giap_cung_nhi_hop_luc_hai(self, chart_id: str, palace_name: str = "Mệnh") -> str:
+        """Phân tích quan hệ Giáp Cung, Nhị Hợp và Lục Hại."""
+        cd_dict = json.loads(self.get_chart_json(chart_id))
+        from .astrology_tool import analyze_giap_cung_nhi_hop_luc_hai as _tool
+        return _tool(cd_dict, palace_name)
+
+    def analyze_vong_thai_tue(self, chart_id: str, palace_name: str = "Mệnh") -> str:
+        """Phân tích vị trí thế đứng Vòng Thái Tuế cho một cung (Thái Tuế-Quan Phù-Bạch Hổ, Tuế Phá...)."""
+        cd_dict = json.loads(self.get_chart_json(chart_id))
+        from .astrology_tool import analyze_vong_thai_tue as _tool
+        return _tool(cd_dict, palace_name)
+
+    def analyze_phi_hoa(self, chart_id: str, palace_name: str = "Mệnh") -> str:
+        """Phân tích Phi Hóa Tứ Hóa xuất phát từ một cung (ví dụ Mệnh, Quan Lộc, Tài Bạch...)."""
+        cd_dict = json.loads(self.get_chart_json(chart_id))
+        from .astrology_tool import analyze_phi_hoa as _tool
+        return _tool(cd_dict, palace_name)
+
+    def analyze_full_phi_hoa_table(self, chart_id: str) -> str:
+        """Tổng hợp ma trận Phi Hóa Tứ Hóa toàn bộ 12 cung."""
+        cd_dict = json.loads(self.get_chart_json(chart_id))
+        from .astrology_tool import analyze_full_phi_hoa_table as _tool
+        return _tool(cd_dict)
 
     def analyze_star_combinations(self, chart_id: str) -> str:
         """Phân tích các bộ sao và tương tác giữa các sao."""

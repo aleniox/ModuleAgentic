@@ -1,0 +1,32 @@
+2026-07-25 10:53:54 | INFO    | 🚀 Bắt đầu chương trình
+2026-07-25 10:53:54 | SUCCESS | ✅ Log sẽ được ghi theo từng ngày
+2026-07-25 10:53:54 | WARNING | ⚠️ Mỗi ngày sẽ có 1 file log riêng
+2026-07-25 10:53:54 | INFO    | 📁 Log file: logs/training_2026-07-25.log
+2026-07-25 10:53:54 | INFO    | Test log 1
+2026-07-25 10:53:54 | INFO    | Test log 2
+2026-07-25 10:53:54 | INFO    | Test log 3
+2026-07-25 10:53:54 | INFO    | Test log 4
+2026-07-25 10:53:54 | INFO    | Test log 5
+2026-07-25 10:53:54 | INFO    | ✅ Hoàn thành!
+2026-07-25 10:54:34 | INFO    | 🚀 Bắt đầu chương trình
+2026-07-25 10:54:34 | SUCCESS | ✅ Log sẽ được ghi theo từng ngày
+2026-07-25 10:54:34 | WARNING | ⚠️ Mỗi ngày sẽ có 1 file log riêng
+2026-07-25 10:54:34 | ERROR   | lỗi
+2026-07-25 10:54:34 | INFO    | 📁 Log file: logs/training_2026-07-25.log
+2026-07-25 10:54:34 | INFO    | Test log 1
+2026-07-25 10:54:34 | INFO    | Test log 2
+2026-07-25 10:54:34 | INFO    | Test log 3
+2026-07-25 10:54:34 | INFO    | Test log 4
+2026-07-25 10:54:34 | INFO    | Test log 5
+2026-07-25 10:54:34 | INFO    | ✅ Hoàn thành!
+2026-07-25 11:00:22 | INFO    | 🚀 Bắt đầu chương trình
+2026-07-25 11:00:22 | SUCCESS | ✅ Log sẽ được ghi theo từng ngày
+2026-07-25 11:00:22 | WARNING | ⚠️ Mỗi ngày sẽ có 1 file log riêng
+2026-07-25 11:00:22 | ERROR   | lỗi
+2026-07-25 11:00:22 | INFO    | 📁 Log file: logs/training_2026-07-25.log
+2026-07-25 11:00:22 | INFO    | Test log 1
+2026-07-25 11:00:22 | INFO    | Test log 2
+2026-07-25 11:00:22 | INFO    | Test log 3
+2026-07-25 11:00:22 | INFO    | Test log 4
+2026-07-25 11:00:22 | INFO    | Test log 5
+2026-07-25 11:00:22 | INFO    | ✅ Hoàn thành!
